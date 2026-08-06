@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark & Light Mode</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background-color:white;
+        color:black;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        transition:0.4s;
+    }
+
+    .container{
+        text-align:center;
+    }
+
+    h1{
+        margin-bottom:20px;
+    }
+
+    p{
+        margin-bottom:20px;
+        font-size:18px;
+    }
+
+    button{
+        padding:10px 20px;
+        font-size:16px;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        background:#007bff;
+        color:white;
+    }
+
+    button:hover{
+        opacity:0.9;
+    }
+
+    /* Dark Mode */
+    .dark-mode{
+        background:#121212;
+        color:white;
+    }
+
+    .dark-mode button{
+        background:#f1f1f1;
+        color:black;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Dark & Light Mode</h1>
+    <p>Click the button to switch between Dark Mode and Light Mode.</p>
+    <button id="modeBtn">🌙 Dark Mode</button>
+</div>
+
+<script>
+
+const button = document.getElementById("modeBtn");
+
+button.addEventListener("click", function(){
+
+    document.body.classList.toggle("dark-mode");
+
+    if(document.body.classList.contains("dark-mode")){
+        button.innerHTML = "☀️ Light Mode";
+    }
+    else{
+        button.innerHTML = "🌙 Dark Mode";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
+
